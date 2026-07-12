@@ -5,7 +5,7 @@ class Node
 {
 public:
      int data;
-Node* next;
+	Node* next;
      Node* back;
 
      Node(int val , Node* nxt, Node* prev)
@@ -23,7 +23,7 @@ Node* next;
      {
          Node* temp = new Node(arr[i], NULL, NULL);
          temp->back = mover;
-mover->next = temp;
+		 mover->next = temp;
          mover = temp;
 
      }
@@ -32,6 +32,7 @@ mover->next = temp;
  
  }
 
+//Delete Head Of DLL
 Node* deletionOfHead(Node* head)
 {
 	Node* temp = head;
@@ -44,12 +45,32 @@ Node* deletionOfHead(Node* head)
 }
 
 
+//Delete Tail of DLL
+Node* deletionOfTail(Node* head)
+{
+	Node* temp = head;
+	while(temp->next != NULL)
+	{
+		temp = temp->next;
+	}
+
+	Node* prev = temp->back;
+	prev->next = NULL;
+	temp->back = NULL;
+
+	delete temp;
+
+
+	return head;
+
+}
+
 void printDLL(Node* head)
  {
-Node* temp = head;
-     while(temp != NULL)
-     {
-         std::cout << temp->data << std::endl;
+	Node* temp = head;
+    while(temp != NULL)
+    {
+    	 std::cout << temp->data << std::endl;
          temp = temp->next;
      } 
  
@@ -58,14 +79,19 @@ Node* temp = head;
  
  int main()
  {
-     std::vector<int> arr {12,43,51,1,7};
+    std::vector<int> arr {12,43,51,1,7};
   
-  Node* head = arraytoDLL(arr);
- printDLL( deletionOfHead(head));
+  	Node* head = arraytoDLL(arr);
+ 	
+	head = deletionOfHead(head);
+	printDLL(head);
  
+ 	std::cout << "\nDelete the tail of DLL " << std::endl;
+	head = deletionOfTail(head);
+	printDLL(head);
   
    
-       return 0;
+    return 0;
   }
 
 
