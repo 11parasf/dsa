@@ -54,6 +54,7 @@ Node* deletionOfTail(Node* head)
 		temp = temp->next;
 	}
 
+	
 	Node* prev = temp->back;
 	prev->next = NULL;
 	temp->back = NULL;
@@ -63,6 +64,58 @@ Node* deletionOfTail(Node* head)
 
 	return head;
 
+}
+
+//Deletion of kth Element
+Node* deleteKthElement(Node *&head, int k)
+{
+	//case: DLL is empty
+	if(head == NULL) return NULL;
+	//case: DLL has 1 element
+	if(head->next == NULL && k == 1)
+	{
+		delete head;
+		return NULL;
+	}
+	//case: deletion of head 
+	Node* temp = head;
+	if(k == 1) 
+	{
+		head = head->next;
+		temp->back = NULL;
+		delete temp;
+		return head;
+	}
+	
+	int count = 1;
+	
+	while(temp->next != NULL)
+	{
+		if(count == k) break;
+		temp = temp->next;
+		count++;
+	}
+	if(temp->next == NULL && count == k)
+	{
+		Node* prev = temp->back;
+		prev->next = NULL;
+		temp->back = NULL;
+
+		delete temp;
+		
+		return head;
+	}
+	if(count < k) return head;
+	Node* prev = temp->back;
+	Node* nxt = temp->next;
+//	temp->back->next = temp->next;
+//	temp->next->back = temp->back;
+	prev->next = temp->next;
+	nxt->back = temp->back;
+
+	delete temp;
+
+	return head;
 }
 
 void printDLL(Node* head)
@@ -82,15 +135,23 @@ void printDLL(Node* head)
     std::vector<int> arr {12,43,51,1,7};
   
   	Node* head = arraytoDLL(arr);
- 	
-	head = deletionOfHead(head);
-	printDLL(head);
+
+//  Deletion of Head of DLL 	
+//	head = deletionOfHead(head);
+//	printDLL(head);
  
- 	std::cout << "\nDelete the tail of DLL " << std::endl;
-	head = deletionOfTail(head);
-	printDLL(head);
+//	Deletion of Tail of DLl 
+//	std::cout << "\nDelete the tail of DLL " << std::endl;
+//	head = deletionOfTail(head);
+//	printDLL(head);
   
-   
+//	Deletion of Kth element of DLL
+	int choice;
+	std::cout << "Enter the element to delete: ";
+	std::cin >> choice ;
+  	head =  deleteKthElement(head, choice);
+	printDLL(head);
+
     return 0;
   }
 
