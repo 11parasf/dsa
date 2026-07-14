@@ -118,6 +118,34 @@ Node* deleteKthElement(Node *&head, int k)
 	return head;
 }
 
+
+void deleteGivenNode(ListNode *node) {
+        // Your code goes here
+        ListNode* prev = node->prev;
+        ListNode* front = node->next;
+
+
+        //if node is tail
+        if(front == nullptr)
+        {
+            prev->next = NULL;
+            node->prev = NULL;
+
+            delete node;
+            return;
+        }
+
+        prev->next = front;
+        front->prev = prev;
+
+        node->next = NULL;
+        node->prev = NULL;
+
+
+        delete node;
+
+
+    }
 void printDLL(Node* head)
  {
 	Node* temp = head;
