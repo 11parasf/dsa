@@ -1,0 +1,6 @@
+*.out
+a.out
+*.o
+*.swp
+*.swo
+.gdb_history
